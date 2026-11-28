@@ -138,6 +138,10 @@ kbd { font: 700 13px var(--body); color: var(--text); background: var(--raise); 
 /* Vault */
 .vault { background: linear-gradient(135deg, rgba(110, 180, 255, .16), rgba(70, 210, 160, .10)); grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 .friends { background: linear-gradient(135deg, rgba(255, 120, 180, .16), rgba(255, 170, 60, .10)); }
+.frshots { display: grid; gap: 18px; justify-items: center; }
+.frshots .shot { width: 100%; }
+.chatshot { width: 62%; border-radius: 14px; overflow: hidden; background: #2a2a2a; box-shadow: 0 14px 34px rgba(0, 0, 0, .35), 0 0 0 1px var(--line); }
+.chatshot img { display: block; width: 100%; height: auto; }
 
 /* Privacy */
 .privacy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px; align-items: start; }
@@ -341,12 +345,16 @@ footer { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; g
 
   <section aria-labelledby="friendsTitle">
     <div class="ua vault friends">
-      <div class="shot"><img data-shot="friends" src="img/tabs/friends-uk.jpg" alt="Вкладка «Друзі» на острові" width="1360" height="684" loading="lazy"></div>
+      <div class="frshots">
+        <div class="shot"><img data-shot="friends" src="img/tabs/friends-uk.jpg" alt="Вкладка «Друзі» на острові" width="1360" height="684" loading="lazy"></div>
+        <div class="chatshot"><img data-shot="chat" src="img/tabs/chat-uk.jpg" alt="Вікно чату з другом" width="800" height="780" loading="lazy"></div>
+      </div>
       <div class="head">
         <span class="label" data-t="frLabel">Нове</span>
         <h2 id="friendsTitle" data-t="frTitle">Пуф знає тебе і дружить з іншими Пуфами</h2>
         <ul>
           <li><span class="dot"></span><div><b data-t="f1h">Пуфи-друзі</b><span data-t="f1p">В одній Wi-Fi мережі Пуфи знаходять одне одного самі, а з Маком будь-де дружать за кодом через iCloud. Сердечка, фрази, свої повідомлення й гості на острові, усе зашифровано.</span></div></li>
+          <li><span class="dot"></span><div><b data-t="fch">Чат із друзями</b><span data-t="fcp">Уся розмова в окремому вікні: повідомлення, фрази, сердечка й візити. Листування зберігається лише на твоєму Маку.</span></div></li>
           <li><span class="dot"></span><div><b data-t="f2h">Знає твій день</b><span data-t="f2p">Помічає, коли ти прийшов раніше, засидівся чи третій день поспіль у Xcode. Без жодної нейромережі: щоденник лишається на Маку.</span></div></li>
           <li><span class="dot"></span><div><b data-t="f3h">Реагує на програми</b><span data-t="f3p">Ігри, дзвінки, месенджери, код — у Пуфа й Скуфа на все своя фраза. А в неділю ввечері — підсумок тижня.</span></div></li>
           <li><span class="dot"></span><div><b data-t="f4h">Скуф 18+</b><span data-t="f4p">11 образів за ачівки, міні-гра «Пивний дощ», Мортал Комбат і ФІФА. Пуф скуфіє, коли живеш як Скуф: срач на столі, ночі за Маком, тижні без перезавантаження.</span></div></li>
@@ -447,6 +455,7 @@ const text = {
     p1: "рубається в Мортал Комбат", p2: "чеканить м’яч у ФІФА", p3: "Скуф теж б’ється", p4: "Скуф за збірну", p5: "Пінний Скуф", p6: "Пивний король", p7: "Санітар", p8: "Запилений",
     frLabel: "Нове", frTitle: "Пуф знає тебе і дружить з іншими Пуфами",
     f1h: "Пуфи-друзі", f1p: "В одній Wi-Fi мережі Пуфи знаходять одне одного самі, а з Маком будь-де дружать за кодом через iCloud. Сердечка, фрази, свої повідомлення й гості на острові, усе зашифровано.",
+    fch: "Чат із друзями", fcp: "Уся розмова в окремому вікні: повідомлення, фрази, сердечка й візити. Листування зберігається лише на твоєму Маку.",
     f2h: "Знає твій день", f2p: "Помічає, коли ти прийшов раніше, засидівся чи третій день поспіль у Xcode. Без жодної нейромережі: щоденник лишається на Маку.",
     f3h: "Реагує на програми", f3p: "Ігри, дзвінки, месенджери, код — у Пуфа й Скуфа на все своя фраза. А в неділю ввечері — підсумок тижня.",
     f4h: "Скуф 18+", f4p: "11 образів за ачівки, міні-гра «Пивний дощ», Мортал Комбат і ФІФА. Пуф скуфіє, коли живеш як Скуф: срач на столі, ночі за Маком, тижні без перезавантаження.",
@@ -518,6 +527,7 @@ const text = {
     p1: "playing Mortal Kombat", p2: "keepy-uppy in FIFA", p3: "Skuff fights too", p4: "Skuff for the team", p5: "Foamy Skuff", p6: "Beer King", p7: "Orderly", p8: "Dusty",
     frLabel: "New", frTitle: "Puff knows you and makes friends with other Puffs",
     f1h: "Puff friends", f1p: "On one Wi-Fi network Puffs find each other by themselves; with a Mac anywhere else they make friends by a code through iCloud. Hearts, phrases, your own messages and visits to the island, all encrypted.",
+    fch: "Chat with friends", fcp: "The whole conversation in its own window: messages, phrases, hearts and visits. The chat is kept only on your Mac.",
     f2h: "Knows your day", f2p: "Notices when you're early, staying late or in Xcode for the third day in a row. No AI at all: the diary stays on your Mac.",
     f3h: "Reacts to apps", f3p: "Games, calls, messengers, code: Puff and Skuff have a line for everything. And on Sunday evening, a summary of the week.",
     f4h: "Skuff 18+", f4p: "11 looks for achievements, the Beer Rain mini-game, Mortal Kombat and FIFA. Puff goes Skuff when you live like one: a messy Desktop, nights at the Mac, weeks without a restart.",
